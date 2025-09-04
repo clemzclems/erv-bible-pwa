@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERV Bible PWA</title>
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <h1>ERV Bible Viewer</h1>
+  <input type="text" id="verse" placeholder="Enter verse e.g. John 3:16">
+  <button onclick="showVerse()">Show</button>
+  <p id="output"></p>
+
+  <script>
+    async function showVerse() {
+      const verse = document.getElementById('verse').value;
+      const response = await fetch(`https://bible-api.com/${verse}?translation=erv`);
+      const data = await response.json();
+      document.getElementById('output').innerText = data.text || "Verse not found.";
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
